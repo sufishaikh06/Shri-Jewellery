@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Jewellery | Where Tradition Meets Elegance</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Config for Brand Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            maroon: '#800020',
+                            gold: '#D4AF37',
+                            cream: '#FFFDD0',
+                            light: '#fdfbf7',
+                            dark: '#1a0505'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for smooth scrolling and decorative elements */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .gold-gradient-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .gold-border {
+            border: 1px solid #D4AF37;
+        }
+
+        /* Hero Slider Animation */
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Jewellery Card Hover Effect */
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        /* Chat Modal Styles */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-brand-light font-sans text-gray-800">
+
+    <!-- Top Bar: Gold Rate & Contact -->
+    <div class="bg-brand-maroon text-brand-gold py-2 text-sm">
+        <div class="container mx-auto px-4 flex justify-between items-center flex-col md:flex-row">
+            <div class="mb-2 md:mb-0">
+                <i class="fas fa-chart-line mr-2"></i> Today's Rate (22K): ₹6,750/g | Silver: ₹88/g
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="tel:+919067800814" class="hover:text-white"><i class="fas fa-phone-alt mr-1"></i> +91 9067800814</a>
+                <a href="https://instagram.com/shree_jewellery24" target="_blank" class="hover:text-white"><i class="fab fa-instagram mr-1"></i> @shree_jewellery24</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex flex-col items-center md:items-start group">
+                <h1 class="text-3xl md:text-4xl font-serif font-bold text-brand-maroon tracking-wider">SHREE</h1>
+                <span class="text-xs tracking-[0.3em] text-brand-gold uppercase group-hover:text-brand-maroon transition duration-300">Jewellery</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 font-serif text-brand-dark">
+                <a href="#collections" class="hover:text-brand-gold transition">Collections</a>
+                <a href="#gold" class="hover:text-brand-gold transition">Gold</a>
+                <a href="#diamond" class="hover:text-brand-gold transition">Diamond</a>
+                <a href="#antique" class="hover:text-brand-gold transition">Antique</a>
+                <a href="#services" class="hover:text-brand-gold transition">Services</a>
+                <a href="#contact" class="hover:text-brand-gold transition">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-brand-maroon text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-light border-t border-brand-gold p-4">
+            <a href="#collections" class="block py-2 text-brand-maroon font-serif">Collections</a>
+            <a href="#gold" class="block py-2 text-brand-maroon font-serif">Gold</a>
+            <a href="#diamond" class="block py-2 text-brand-maroon font-serif">Diamond</a>
+            <a href="#services" class="block py-2 text-brand-maroon font-serif">Services</a>
+            <a href="#contact" class="block py-2 text-brand-maroon font-serif">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative w-full h-[500px] md:h-[600px] overflow-hidden bg-gray-900">
+        <!-- Slide 1 -->
+        <div class="absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-100 slide active-slide">
+            <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Traditional Jewellery" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-4">
+                <h2 class="text-3xl md:text-6xl font-serif text-white mb-4 drop-shadow-lg gold-gradient-text font-bold">Where Tradition Meets Elegance</h2>
+                <p class="text-gray-200 text-lg md:text-xl mb-8 font-light tracking-wide">Exquisite craftsmanship for your most precious moments.</p>
+                <a href="#collections" class="bg-brand-gold text-brand-maroon px-8 py-3 rounded-full font-bold hover:bg-white hover:text-brand-maroon transition duration-300 transform hover:scale-105">Explore Collections</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Markers -->
+    <section class="py-10 bg-brand-maroon text-white">
+        <div class="container mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="flex flex-col items-center">
+                <i class="fas fa-certificate text-4xl text-brand-gold mb-3"></i>
+                <h4 class="font-serif text-lg">BIS Hallmarked</h4>
+                <p class="text-xs text-brand-cream opacity-80">100% Purity Guarantee</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <i class="fas fa-infinity text-4xl text-brand-gold mb-3"></i>
+                <h4 class="font-serif text-lg">Lifetime Exchange</h4>
+                <p class="text-xs text-brand-cream opacity-80">Best Value Always</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <i class="fas fa-gem text-4xl text-brand-gold mb-3"></i>
+                <h4 class="font-serif text-lg">Certified Diamonds</h4>
+                <p class="text-xs text-brand-cream opacity-80">IGI / GIA Certified</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <i class="fas fa-hammer text-4xl text-brand-gold mb-3"></i>
+                <h4 class="font-serif text-lg">Custom Design</h4>
+                <p class="text-xs text-brand-cream opacity-80">Crafted to your wish</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section id="collections" class="py-16 bg-brand-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-serif text-brand-maroon mb-2">Our Curated Collections</h3>
+                <div class="w-24 h-1 bg-brand-gold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Collection 1 -->
+                <div class="relative group cursor-pointer overflow-hidden rounded-lg shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Shirdi Heritage" class="w-full h-80 object-cover transform group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h4 class="text-2xl font-serif text-brand-gold">The Shirdi Heritage</h4>
+                        <p class="text-white text-sm opacity-90 mt-1">Temple jewellery inspired by divine traditions.</p>
+                    </div>
+                </div>
+
+                <!-- Collection 2 -->
+                <div class="relative group cursor-pointer overflow-hidden rounded-lg shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1584302179602-e4c3d3fd629d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Wedding Vows" class="w-full h-80 object-cover transform group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h4 class="text-2xl font-serif text-brand-gold">Bridal Radiance</h4>
+                        <p class="text-white text-sm opacity-90 mt-1">Complete bridal sets for your special day.</p>
+                    </div>
+                </div>
+
+                <!-- Collection 3 -->
+                <div class="relative group cursor-pointer overflow-hidden rounded-lg shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern Wear" class="w-full h-80 object-cover transform group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h4 class="text-2xl font-serif text-brand-gold">Everyday Elegance</h4>
+                        <p class="text-white text-sm opacity-90 mt-1">Lightweight gold & diamond for daily wear.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase: Gold -->
+    <section id="gold" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-end mb-8 border-b border-brand-gold pb-4">
+                <div>
+                    <h3 class="text-3xl font-serif text-brand-maroon">Gold Masterpieces</h3>
+                    <p class="text-gray-500 text-sm">22K / 916 BIS Hallmarked</p>
+                </div>
+                <a href="#" class="text-brand-maroon font-bold hover:text-brand-gold transition">View All <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product 1 -->
+                <div class="product-card group bg-brand-light p-4 rounded border hover:border-brand-gold transition-all duration-300">
+                    <div class="relative h-64 overflow-hidden mb-4 rounded bg-white flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Necklace" class="object-contain h-full w-full group-hover:scale-105 transition duration-500">
+                        <div class="product-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <button onclick="enquire('Traditional Gold Necklace', 'GN-001')" class="bg-brand-gold text-brand-maroon px-4 py-2 rounded-full font-bold hover:bg-white text-sm">
+                                <i class="fab fa-whatsapp mr-1"></i> Enquire Now
+                            </button>
+                        </div>
+                    </div>
+                    <h5 class="font-serif font-bold text-lg text-gray-800">Royal Rani Haar</h5>
+                    <div class="flex justify-between text-sm text-gray-600 mt-2">
+                        <span>Weight: 48.5g</span>
+                        <span>Purity: 22K</span>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card group bg-brand-light p-4 rounded border hover:border-brand-gold transition-all duration-300">
+                    <div class="relative h-64 overflow-hidden mb-4 rounded bg-white flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bangles" class="object-contain h-full w-full group-hover:scale-105 transition duration-500">
+                        <div class="product-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <button onclick="enquire('Antique Gold Bangles', 'GB-023')" class="bg-brand-gold text-brand-maroon px-4 py-2 rounded-full font-bold hover:bg-white text-sm">
+                                <i class="fab fa-whatsapp mr-1"></i> Enquire Now
+                            </button>
+                        </div>
+                    </div>
+                    <h5 class="font-serif font-bold text-lg text-gray-800">Antique Kadas (Pair)</h5>
+                    <div class="flex justify-between text-sm text-gray-600 mt-2">
+                        <span>Weight: 32.0g</span>
+                        <span>Purity: 22K</span>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card group bg-brand-light p-4 rounded border hover:border-brand-gold transition-all duration-300">
+                    <div class="relative h-64 overflow-hidden mb-4 rounded bg-white flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1603974372039-adc49044b6bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Earrings" class="object-contain h-full w-full group-hover:scale-105 transition duration-500">
+                        <div class="product-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <button onclick="enquire('Gold Jhumkas', 'GE-045')" class="bg-brand-gold text-brand-maroon px-4 py-2 rounded-full font-bold hover:bg-white text-sm">
+                                <i class="fab fa-whatsapp mr-1"></i> Enquire Now
+                            </button>
+                        </div>
+                    </div>
+                    <h5 class="font-serif font-bold text-lg text-gray-800">Temple Jhumkas</h5>
+                    <div class="flex justify-between text-sm text-gray-600 mt-2">
+                        <span>Weight: 14.2g</span>
+                        <span>Purity: 22K</span>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card group bg-brand-light p-4 rounded border hover:border-brand-gold transition-all duration-300">
+                    <div class="relative h-64 overflow-hidden mb-4 rounded bg-white flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mangalsutra" class="object-contain h-full w-full group-hover:scale-105 transition duration-500">
+                        <div class="product-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <button onclick="enquire('Modern Mangalsutra', 'GM-089')" class="bg-brand-gold text-brand-maroon px-4 py-2 rounded-full font-bold hover:bg-white text-sm">
+                                <i class="fab fa-whatsapp mr-1"></i> Enquire Now
+                            </button>
+                        </div>
+                    </div>
+                    <h5 class="font-serif font-bold text-lg text-gray-800">Short Mangalsutra</h5>
+                    <div class="flex justify-between text-sm text-gray-600 mt-2">
+                        <span>Weight: 8.5g</span>
+                        <span>Purity: 22K</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured: Diamond -->
+    <section id="diamond" class="py-16 bg-brand-light">
+        <div class="container mx-auto px-4">
+             <div class="flex justify-between items-end mb-8 border-b border-brand-maroon pb-4">
+                <div>
+                    <h3 class="text-3xl font-serif text-brand-maroon">Diamond & Solitaires</h3>
+                    <p class="text-gray-500 text-sm">Certified IGI / GIA Diamonds</p>
+                </div>
+                <a href="#" class="text-brand-maroon font-bold hover:text-brand-gold transition">View All <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="order-2 md:order-1">
+                     <div class="grid grid-cols-2 gap-4">
+                        <!-- Diamond Item 1 -->
+                        <div class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+                             <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-40 object-contain mb-2">
+                             <h6 class="font-serif font-bold text-brand-maroon">Solitaire Ring</h6>
+                             <p class="text-xs text-gray-500">18K Rose Gold | VVS1</p>
+                             <button onclick="enquire('Solitaire Ring', 'DR-001')" class="mt-2 w-full text-xs border border-brand-maroon text-brand-maroon py-1 rounded hover:bg-brand-maroon hover:text-white transition">Details</button>
+                        </div>
+                        <!-- Diamond Item 2 -->
+                         <div class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+                             <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-40 object-contain mb-2">
+                             <h6 class="font-serif font-bold text-brand-maroon">Diamond Pendant</h6>
+                             <p class="text-xs text-gray-500">18K Gold | 0.45ct</p>
+                              <button onclick="enquire('Diamond Pendant', 'DP-012')" class="mt-2 w-full text-xs border border-brand-maroon text-brand-maroon py-1 rounded hover:bg-brand-maroon hover:text-white transition">Details</button>
+                        </div>
+                     </div>
+                </div>
+                <div class="order-1 md:order-2 relative h-full min-h-[300px] rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1589674781759-c21c37956a44?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-center p-8">
+                        <h3 class="text-3xl font-serif text-white mb-4">Forever Brilliance</h3>
+                        <p class="text-gray-200 mb-6">Discover our exclusive collection of certified diamond jewellery that speaks the language of love.</p>
+                        <button class="bg-white text-brand-maroon px-6 py-2 rounded-full font-bold hover:bg-brand-gold transition">View Collection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-3xl font-serif text-brand-maroon mb-12">Our Services</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 border border-gray-200 rounded hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-4 text-brand-maroon text-2xl">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Old Gold Exchange</h4>
+                    <p class="text-gray-600 text-sm">Get the best market value for your old gold when you exchange it for new designs.</p>
+                </div>
+                <div class="p-6 border border-gray-200 rounded hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-4 text-brand-maroon text-2xl">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Custom Jewellery Design</h4>
+                    <p class="text-gray-600 text-sm">Bring your dream design to life. Our karigars will craft it exactly as you imagine.</p>
+                </div>
+                <div class="p-6 border border-gray-200 rounded hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-4 text-brand-maroon text-2xl">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Repair & Polishing</h4>
+                    <p class="text-gray-600 text-sm">Restore the shine of your precious ornaments with our professional cleaning services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Footer -->
+    <section id="contact" class="bg-brand-maroon text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Brand Info -->
+                <div>
+                    <h2 class="text-3xl font-serif font-bold text-brand-gold mb-4">SHREE <span class="text-sm tracking-widest text-white block mt-1 font-sans">JEWELLERY</span></h2>
+                    <p class="text-gray-300 text-sm mb-6">"Where Tradition Meets Elegance." <br>Serving Shirdi with purity and trust.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://instagram.com/shree_jewellery24" class="w-10 h-10 rounded-full bg-brand-gold text-brand-maroon flex items-center justify-center hover:bg-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/919067800814" class="w-10 h-10 rounded-full bg-brand-gold text-brand-maroon flex items-center justify-center hover:bg-white transition"><i class="fab fa-whatsapp"></i></a>
+                        <a href="tel:+919067800814" class="w-10 h-10 rounded-full bg-brand-gold text-brand-maroon flex items-center justify-center hover:bg-white transition"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-xl font-serif text-brand-gold mb-4">Visit Our Showroom</h4>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-brand-gold"></i>
+                            <span>Sonar Gali, Shirdi,<br>Tal: Rahata, Dist: Ahliyanagar,<br>Maharashtra.</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-brand-gold"></i>
+                            <span>+91 9067800814</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-brand-gold"></i>
+                            <span>contact@shreejewellery.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-brand-gold"></i>
+                            <span>Mon - Sun: 10:00 AM - 9:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links & Map -->
+                <div>
+                     <h4 class="text-xl font-serif text-brand-gold mb-4">Locate Us</h4>
+                     <!-- Placeholder Map Image (since we can't embed real interactive maps without API key, using a styled placeholder) -->
+                     <div class="bg-gray-800 rounded-lg h-40 w-full flex items-center justify-center border border-gray-600">
+                         <a href="https://www.google.com/maps/search/?api=1&query=Shree+Jewellery+Sonar+Gali+Shirdi" target="_blank" class="text-center group">
+                             <i class="fas fa-map-marked-alt text-3xl text-brand-gold mb-2 group-hover:scale-110 transition"></i>
+                             <p class="text-sm text-gray-300 underline group-hover:text-white">Open in Google Maps</p>
+                         </a>
+                     </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8 text-center text-xs text-gray-400">
+                <p>&copy; 2024 Shree Jewellery. All Rights Reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="#" class="hover:text-brand-gold">Privacy Policy</a>
+                    <a href="#" class="hover:text-brand-gold">Exchange Policy</a>
+                    <a href="#" class="hover:text-brand-gold">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919067800814" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition z-50 animate-bounce">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        const apiKey = ""; // API key provided by environment
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // WhatsApp Enquiry Function
+        function enquire(productName, productCode) {
+            const phoneNumber = "919067800814";
+            const message = `Namaste Shree Jewellery, I am interested in knowing more about: ${productName} (Code: ${productCode}). Please provide details.`;
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // Hero Slider Logic (Simple Auto-play)
+        // Note: For a real production site, consider a library like Swiper.js, but this works for single file.
+        // Currently using a static hero for stability in this demo, but the structure allows adding more slides easily.
+    </script>
+</body>
+</html>
